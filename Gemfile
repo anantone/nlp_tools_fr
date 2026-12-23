@@ -5,5 +5,6 @@ gemspec
 
 # Until these are published on RubyGems, they are read from the folders
 # beside this one.
+gem 'sentences_fr', path: '../sentences_fr'
 gem 'textnorm_fr', path: '../textnorm_fr'
 gem 'tokenizer_fr', path: '../tokenizer_fr'

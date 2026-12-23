@@ -2,4 +2,4 @@
 
 ## Unreleased
 
-First version: installs and loads `tokenizer_fr`, `textnorm_fr`, `phonemizer` and `phonemizer_ffi`; loads the first two.
+First version: installs `tokenizer_fr`, `sentences_fr`, `textnorm_fr`, `phonemizer` and `phonemizer_ffi`; loads the first three.

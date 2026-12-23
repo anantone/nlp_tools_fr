@@ -9,8 +9,9 @@ Gem::Specification.new do |spec|
   spec.email         = 'self@anantone.me'
 
   spec.summary       = 'Small NLP tools for French, installed together'
-  spec.description   = 'Installs a tokenizer, a text normalizer and two phonemizers for French, each a ' \
-                       'small gem of its own with its command. This gem has no code of its own.'
+  spec.description   = 'Installs a tokenizer, a sentence splitter, a text normalizer and two phonemizers ' \
+                       'for French, each a small gem of its own with its command. This gem has no code ' \
+                       'of its own.'
   spec.homepage      = 'https://codeberg.org/anantone/nlp_tools_fr'
   spec.license       = 'MIT'
   spec.required_ruby_version = '>= 3.3'
@@ -26,6 +27,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency 'phonemizer', '~> 1.1'
   spec.add_dependency 'phonemizer_ffi', '~> 1.1'
+  spec.add_dependency 'sentences_fr', '~> 0.1'
   spec.add_dependency 'textnorm_fr', '~> 0.1'
   spec.add_dependency 'tokenizer_fr', '~> 0.1'
 
