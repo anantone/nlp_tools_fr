@@ -5,11 +5,12 @@ require 'sentences_fr'
 require 'textnorm_fr'
 require_relative 'nlp_tools_fr/version'
 
-# The NLP tools for French, loaded together: TokenizerFr, SentencesFr and
-# TextnormFr.
-# This gem has no code of its own.
+# Les outils de TAL pour le français, chargés ensemble : TokenizerFr,
+# SentencesFr et TextnormFr.
+# Ce gem ne contient pas de code.
 #
-# The gem installs two phonemizers, phonemizer and phonemizer_ffi, and loads
-# neither: both define the Phonemizer module, so only one can be required.
+# Il installe deux phonémiseurs, phonemizer et phonemizer_ffi, et n'en charge
+# aucun : tous deux définissent le module Phonemizer, on ne peut donc en
+# charger qu'un seul avec require.
 module NlpToolsFr
 end

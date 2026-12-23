@@ -1,5 +1,5 @@
-# Changelog
+# Journal des modifications
 
-## Unreleased
+## Non publié
 
-First version: installs `tokenizer_fr`, `sentences_fr`, `textnorm_fr`, `phonemizer` and `phonemizer_ffi`; loads the first three.
+Première version : installe `tokenizer_fr`, `sentences_fr`, `textnorm_fr`, `phonemizer` et `phonemizer_ffi` ; charge les trois premiers.

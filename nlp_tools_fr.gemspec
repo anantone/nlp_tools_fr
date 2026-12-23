@@ -8,10 +8,10 @@ Gem::Specification.new do |spec|
   spec.authors       = 'anantone'
   spec.email         = 'self@anantone.me'
 
-  spec.summary       = 'Small NLP tools for French, installed together'
-  spec.description   = 'Installs a tokenizer, a sentence splitter, a text normalizer and two phonemizers ' \
-                       'for French, each a small gem of its own with its command. This gem has no code ' \
-                       'of its own.'
+  spec.summary       = 'Petits outils de TAL pour le français, installés ensemble'
+  spec.description   = 'Installe un tokeniseur, un découpeur de phrases, un normaliseur de texte et deux ' \
+                       'phonémiseurs pour le français, chacun étant un petit gem avec sa commande. Ce gem ne ' \
+                       'contient pas de code.'
   spec.homepage      = 'https://codeberg.org/anantone/nlp_tools_fr'
   spec.license       = 'MIT'
   spec.required_ruby_version = '>= 3.3'
