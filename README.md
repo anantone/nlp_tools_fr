@@ -1,17 +1,17 @@
 nlp_tools_fr
 ============
 
-Small NLP tools for French, installed together. This gem has no code of its own: it depends on the tools below, each a gem with its own command, documentation and repository.
+De petits outils de TAL (traitement automatique des langues) pour le français, installés ensemble. Ce gem ne contient pas de code : il dépend des outils ci-dessous, dont chacun est un gem avec sa commande, sa documentation et son dépôt.
 
-| Tool | Command | What it does | Repository |
+| Outil | Commande | Ce qu'il fait | Dépôt |
 |---|---|---|---|
-| tokenizer_fr | `tokenizer_fr` | Cuts a text into words, numbers and punctuation marks, each with its position; knows elisions (`l’ami`), inversions (`a-t-il`) and abbreviations. | [codeberg.org/anantone/tokenizer_fr](https://codeberg.org/anantone/tokenizer_fr) |
-| sentences_fr | `sentences_fr` | Cuts a text into sentences, each with its position and its tokens; keeps `M.`, `p. 3` and `« Viens ! » dit-il` whole. | [codeberg.org/anantone/sentences_fr](https://codeberg.org/anantone/sentences_fr) |
-| textnorm_fr | `textnorm_fr` | Normalizes text: Unicode form, spaces, apostrophes, and on request lowercase, accents, punctuation. | [codeberg.org/anantone/textnorm_fr](https://codeberg.org/anantone/textnorm_fr) |
-| phonemizer | `phonemize` | Gives the pronunciation in IPA, through the espeak-ng program (voice `fr-fr`). | [codeberg.org/anantone/phonemizer](https://codeberg.org/anantone/phonemizer) |
-| phonemizer_ffi | `phonemize_ffi` | The same, through the espeak-ng library: much faster on large batches. | [codeberg.org/anantone/phonemizer_ffi](https://codeberg.org/anantone/phonemizer_ffi) |
+| tokenizer_fr | `tokenizer_fr` | Découpe un texte en mots, nombres et signes de ponctuation, chacun avec sa position ; connaît les élisions (`l’ami`), les inversions (`a-t-il`) et les abréviations. | [codeberg.org/anantone/tokenizer_fr](https://codeberg.org/anantone/tokenizer_fr) |
+| sentences_fr | `sentences_fr` | Découpe un texte en phrases, chacune avec sa position et ses tokens ; ne coupe pas `M.`, `p. 3` ni `« Viens ! » dit-il`. | [codeberg.org/anantone/sentences_fr](https://codeberg.org/anantone/sentences_fr) |
+| textnorm_fr | `textnorm_fr` | Normalise un texte : forme Unicode, espaces, apostrophes et, sur demande, minuscules, accents, ponctuation. | [codeberg.org/anantone/textnorm_fr](https://codeberg.org/anantone/textnorm_fr) |
+| phonemizer | `phonemize` | Donne la prononciation en API (alphabet phonétique international), au moyen du programme espeak-ng (voix `fr-fr`). | [codeberg.org/anantone/phonemizer](https://codeberg.org/anantone/phonemizer) |
+| phonemizer_ffi | `phonemize_ffi` | La même chose, au moyen de la bibliothèque espeak-ng : beaucoup plus rapide sur de gros volumes. | [codeberg.org/anantone/phonemizer_ffi](https://codeberg.org/anantone/phonemizer_ffi) |
 
-Each repository's README has the full rules, options and limits.
+Le README de chaque dépôt donne toutes les règles, les options et les limites.
 
 
 Installation
@@ -21,37 +21,37 @@ Installation
 gem install nlp_tools_fr
 ```
 
-This installs the five gems and their commands. The phonemizers also need espeak-ng: its program for `phonemize`, its library for `phonemize_ffi`.
+Cette commande installe les cinq gems et leurs commandes. Les phonémiseurs ont aussi besoin d'espeak-ng : du programme pour `phonemize`, de la bibliothèque pour `phonemize_ffi`.
 
 ```bash
-apt install espeak-ng          # Debian/Ubuntu, the program
-apt install libespeak-ng-dev   # Debian/Ubuntu, the library
-brew install espeak-ng         # macOS, both
+apt install espeak-ng          # Debian/Ubuntu, le programme
+apt install libespeak-ng-dev   # Debian/Ubuntu, la bibliothèque
+brew install espeak-ng         # macOS, les deux
 ```
 
-The two phonemizers give the same output. `phonemize` starts the espeak-ng program once per word, which is fine for a few words; `phonemize_ffi` calls the library directly and is the one for large batches.
+Les deux phonémiseurs donnent le même résultat. `phonemize` lance le programme espeak-ng une fois par mot, ce qui convient pour quelques mots ; `phonemize_ffi` appelle directement la bibliothèque : c'est lui qu'il faut pour les gros volumes.
 
 
-Command line
+Ligne de commande
 ----------------------------------------------------------------
 
 ```bash
-tokenizer_fr "L’ami est-il là ?"            # one token per line
-sentences_fr "Il pleut. Tant pis !"           # one sentence per line
+tokenizer_fr "L’ami est-il là ?"            # un token par ligne
+sentences_fr "Il pleut. Tant pis !"           # une phrase par ligne
 textnorm_fr --lowercase "L’Ami  est là"
 phonemize --language fr-fr "les amis"
 phonemize_ffi --language fr-fr "les amis"
 ```
 
-Each command has `--help`.
+Chaque commande a une option `--help`.
 
 
-In Ruby
+En Ruby
 ----------------------------------------------------------------
 
 ```ruby
-require "nlp_tools_fr"  # loads the tokenizer, the sentence splitter and the normalizer
-require "phonemizer"    # or "phonemizer_ffi", for large batches: never both
+require "nlp_tools_fr"  # charge le tokeniseur, le découpeur de phrases et le normaliseur
+require "phonemizer"    # ou "phonemizer_ffi", pour les gros volumes : jamais les deux
 
 TokenizerFr.tokenize("L’ami est-il là ?").map(&:text)
 # => ["L’", "ami", "est", "-il", "là", "?"]
@@ -66,12 +66,12 @@ Phonemizer.phonemize("les amis", language: "fr-fr")
 # => "lez ami"
 ```
 
-The two phonemizers have the same `Phonemizer.phonemize`, so the rest of the code does not change with the one you load. Both define the `Phonemizer` module, which is why this gem loads neither and only one can be required in a program.
+Les deux phonémiseurs ont la même méthode `Phonemizer.phonemize` : le reste du code ne change pas selon celui que l'on charge. Tous deux définissent le module `Phonemizer` ; c'est pourquoi ce gem n'en charge aucun, et un programme ne peut en charger qu'un seul.
 
-To keep positions in the original text, tokenize first, then normalize each token. Give the phonemizer whole phrases, not single tokens: the pronunciation of a word can depend on the next one.
+Pour garder les positions dans le texte d'origine, découpez d'abord en tokens, puis normalisez chaque token. Donnez au phonémiseur des groupes de mots entiers, pas des tokens isolés : la prononciation d'un mot peut dépendre du suivant.
 
 
-Development
+Développement
 ----------------------------------------------------------------
 
 ```bash
@@ -79,10 +79,10 @@ bundle install
 bundle exec rake              # specs + rubocop
 ```
 
-Until the tools are published on RubyGems, the Gemfile reads tokenizer_fr, sentences_fr and textnorm_fr from the folders beside this one.
+Tant que les outils ne sont pas publiés sur RubyGems, le Gemfile lit tokenizer_fr, sentences_fr et textnorm_fr dans les dossiers voisins de celui-ci.
 
 
-License
+Licence
 ----------------------------------------------------------------
 
 MIT
