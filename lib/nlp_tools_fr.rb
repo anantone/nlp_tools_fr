@@ -3,10 +3,11 @@
 require 'tokenizer_fr'
 require 'sentences_fr'
 require 'textnorm_fr'
+require 'stemmer_fr'
 require_relative 'nlp_tools_fr/version'
 
 # Les outils de TAL pour le français, chargés ensemble : TokenizerFr,
-# SentencesFr et TextnormFr.
+# SentencesFr, TextnormFr et StemmerFr.
 # Ce gem ne contient pas de code.
 #
 # Il installe deux phonémiseurs, phonemizer et phonemizer_ffi, et n'en charge
