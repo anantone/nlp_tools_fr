@@ -2,7 +2,7 @@
 
 RSpec.describe NlpToolsFr do
   it 'loads the tools' do
-    expect([TokenizerFr, SentencesFr, TextnormFr, StemmerFr, StopwordsFr]).to all(be_a(Module))
+    expect([TokenizerFr, SentencesFr, TextnormFr, StemmerFr, StopwordsFr, TermfreqFr]).to all(be_a(Module))
   end
 
   it 'leaves the choice of a phonemizer' do
@@ -12,7 +12,8 @@ RSpec.describe NlpToolsFr do
   it 'depends on the gems it loads' do
     spec = Gem::Specification.load(File.expand_path('../nlp_tools_fr.gemspec', __dir__))
     expect(spec.runtime_dependencies.map(&:name))
-      .to eq(%w[phonemizer phonemizer_ffi sentences_fr stemmer_fr stopwords_fr textnorm_fr tokenizer_fr])
+      .to eq(%w[phonemizer phonemizer_ffi sentences_fr stemmer_fr stopwords_fr termfreq_fr textnorm_fr
+                tokenizer_fr])
   end
 
   it 'gives tokens that can be normalized' do
@@ -29,5 +30,10 @@ RSpec.describe NlpToolsFr do
   it 'gives tokens that can be filtered' do
     tokens = TokenizerFr.tokenize('L’ami est-il sur les chevaux ?').map(&:text)
     expect(StopwordsFr.filter(tokens)).to eq(%w[ami chevaux ?])
+  end
+
+  it 'counts the words of a text' do
+    words = TermfreqFr.terms('Le chat dort, le chien dort.', stopwords: true)
+    expect(TermfreqFr.count(words)).to eq('dort' => 2, 'chat' => 1, 'chien' => 1)
   end
 end
