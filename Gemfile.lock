@@ -10,6 +10,11 @@ PATH
     stemmer_fr (0.1.0)
 
 PATH
+  remote: ../stopwords_fr
+  specs:
+    stopwords_fr (0.1.0)
+
+PATH
   remote: ../textnorm_fr
   specs:
     textnorm_fr (0.1.0)
@@ -27,6 +32,7 @@ PATH
       phonemizer_ffi (~> 1.1)
       sentences_fr (~> 0.1)
       stemmer_fr (~> 0.1)
+      stopwords_fr (~> 0.1)
       textnorm_fr (~> 0.1)
       tokenizer_fr (~> 0.1)
 
@@ -113,6 +119,7 @@ DEPENDENCIES
   rubocop (~> 1.93)
   sentences_fr!
   stemmer_fr!
+  stopwords_fr!
   textnorm_fr!
   tokenizer_fr!
   yard
@@ -150,6 +157,7 @@ CHECKSUMS
   ruby-progressbar (1.13.0)
   sentences_fr (0.1.0)
   stemmer_fr (0.1.0)
+  stopwords_fr (0.1.0)
   textnorm_fr (0.1.0)
   tokenizer_fr (0.1.0)
   tsort (0.2.0)

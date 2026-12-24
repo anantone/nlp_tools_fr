@@ -9,6 +9,7 @@ De petits outils de TAL (traitement automatique des langues) pour le français, 
 | sentences_fr | `sentences_fr` | Découpe un texte en phrases, chacune avec sa position et ses tokens ; ne coupe pas `M.`, `p. 3` ni `« Viens ! » dit-il`. | [codeberg.org/anantone/sentences_fr](https://codeberg.org/anantone/sentences_fr) |
 | textnorm_fr | `textnorm_fr` | Normalise un texte : forme Unicode, espaces, apostrophes et, sur demande, minuscules, accents, ponctuation. | [codeberg.org/anantone/textnorm_fr](https://codeberg.org/anantone/textnorm_fr) |
 | stemmer_fr | `stemmer_fr` | Donne le radical des mots, selon l'algorithme Snowball : `chevaux` donne `cheval`, `chantait` donne `chant`. | [codeberg.org/anantone/stemmer_fr](https://codeberg.org/anantone/stemmer_fr) |
+| stopwords_fr | `stopwords_fr` | Retire les mots vides (`le`, `de`, `est`…) : une liste de base tirée de Snowball, une liste étendue sur demande. | [codeberg.org/anantone/stopwords_fr](https://codeberg.org/anantone/stopwords_fr) |
 | phonemizer | `phonemize` | Donne la prononciation en API (alphabet phonétique international), au moyen du programme espeak-ng (voix `fr-fr`). | [codeberg.org/anantone/phonemizer](https://codeberg.org/anantone/phonemizer) |
 | phonemizer_ffi | `phonemize_ffi` | La même chose, au moyen de la bibliothèque espeak-ng : beaucoup plus rapide sur de gros volumes. | [codeberg.org/anantone/phonemizer_ffi](https://codeberg.org/anantone/phonemizer_ffi) |
 
@@ -22,7 +23,7 @@ Installation
 gem install nlp_tools_fr
 ```
 
-Cette commande installe les six gems et leurs commandes. Les phonémiseurs ont aussi besoin d'espeak-ng : du programme pour `phonemize`, de la bibliothèque pour `phonemize_ffi`.
+Cette commande installe les sept gems et leurs commandes. Les phonémiseurs ont aussi besoin d'espeak-ng : du programme pour `phonemize`, de la bibliothèque pour `phonemize_ffi`.
 
 ```bash
 apt install espeak-ng          # Debian/Ubuntu, le programme
@@ -41,6 +42,7 @@ tokenizer_fr "L’ami est-il là ?"            # un token par ligne
 sentences_fr "Il pleut. Tant pis !"           # une phrase par ligne
 textnorm_fr --lowercase "L’Ami  est là"
 stemmer_fr chevaux chantait                   # le radical de chaque mot
+stopwords_fr "le chat est sur la table"      # le texte sans ses mots vides
 phonemize --language fr-fr "les amis"
 phonemize_ffi --language fr-fr "les amis"
 ```
@@ -52,7 +54,7 @@ En Ruby
 ----------------------------------------------------------------
 
 ```ruby
-require "nlp_tools_fr"  # charge le tokeniseur, le découpeur de phrases, le normaliseur et les radicaux
+require "nlp_tools_fr"  # charge le tokeniseur, le découpeur de phrases, le normaliseur, les radicaux et les mots vides
 require "phonemizer"    # ou "phonemizer_ffi", pour les gros volumes : jamais les deux
 
 TokenizerFr.tokenize("L’ami est-il là ?").map(&:text)
@@ -67,13 +69,16 @@ TextnormFr.normalize("L’Ami  est là", lowercase: true)
 StemmerFr.stem(%w[chevaux chantait])
 # => ["cheval", "chant"]
 
+StopwordsFr.filter(%w[le chat est sur la table])
+# => ["chat", "table"]
+
 Phonemizer.phonemize("les amis", language: "fr-fr")
 # => "lez ami"
 ```
 
 Les deux phonémiseurs ont la même méthode `Phonemizer.phonemize` : le reste du code ne change pas selon celui que l'on charge. Tous deux définissent le module `Phonemizer` ; c'est pourquoi ce gem n'en charge aucun, et un programme ne peut en charger qu'un seul.
 
-Pour garder les positions dans le texte d'origine, découpez d'abord en tokens, puis normalisez chaque token ou prenez son radical. Donnez au phonémiseur des groupes de mots entiers, pas des tokens isolés : la prononciation d'un mot peut dépendre du suivant.
+Pour garder les positions dans le texte d'origine, découpez d'abord en tokens, puis normalisez chaque token ou prenez son radical. Retirez les mots vides avant de prendre les radicaux : les listes contiennent des mots entiers, pas des radicaux. Donnez au phonémiseur des groupes de mots entiers, pas des tokens isolés : la prononciation d'un mot peut dépendre du suivant.
 
 
 Développement
@@ -84,7 +89,7 @@ bundle install
 bundle exec rake              # specs + rubocop
 ```
 
-Tant que les outils ne sont pas publiés sur RubyGems, le Gemfile lit tokenizer_fr, sentences_fr, textnorm_fr et stemmer_fr dans les dossiers voisins de celui-ci.
+Tant que les outils ne sont pas publiés sur RubyGems, le Gemfile lit tokenizer_fr, sentences_fr, textnorm_fr, stemmer_fr et stopwords_fr dans les dossiers voisins de celui-ci.
 
 
 Licence
