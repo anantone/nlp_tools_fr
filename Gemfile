@@ -5,6 +5,7 @@ gemspec
 
 # Until these are published on RubyGems, they are read from the folders
 # beside this one.
+gem 'lemmatizer_fr', path: '../lemmatizer_fr'
 gem 'sentences_fr', path: '../sentences_fr'
 gem 'stemmer_fr', path: '../stemmer_fr'
 gem 'stopwords_fr', path: '../stopwords_fr'

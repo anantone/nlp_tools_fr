@@ -9,6 +9,7 @@ De petits outils de TAL (traitement automatique des langues) pour le français, 
 | sentences_fr | `sentences_fr` | Découpe un texte en phrases, chacune avec sa position et ses tokens ; ne coupe pas `M.`, `p. 3` ni `« Viens ! » dit-il`. | [codeberg.org/anantone/sentences_fr](https://codeberg.org/anantone/sentences_fr) |
 | textnorm_fr | `textnorm_fr` | Normalise un texte : forme Unicode, espaces, apostrophes et, sur demande, minuscules, accents, ponctuation. | [codeberg.org/anantone/textnorm_fr](https://codeberg.org/anantone/textnorm_fr) |
 | stemmer_fr | `stemmer_fr` | Donne le radical des mots, selon l'algorithme Snowball : `chevaux` donne `cheval`, `chantait` donne `chant`. | [codeberg.org/anantone/stemmer_fr](https://codeberg.org/anantone/stemmer_fr) |
+| lemmatizer_fr | `lemmatizer_fr` | Donne le lemme des mots, leur forme de dictionnaire, d'après la base Lexique : `chevaux` donne `cheval`, `chantait` donne `chanter`. | [codeberg.org/anantone/lemmatizer_fr](https://codeberg.org/anantone/lemmatizer_fr) |
 | stopwords_fr | `stopwords_fr` | Retire les mots vides (`le`, `de`, `est`…) : une liste de base tirée de Snowball, une liste étendue sur demande. | [codeberg.org/anantone/stopwords_fr](https://codeberg.org/anantone/stopwords_fr) |
 | termfreq_fr | `termfreq_fr` | Compte les mots d'un texte et donne la part de chacun, du plus fréquent au moins fréquent ; sur demande, sans les mots vides ou par radical. | [codeberg.org/anantone/termfreq_fr](https://codeberg.org/anantone/termfreq_fr) |
 | phonemizer | `phonemize` | Donne la prononciation en API (alphabet phonétique international), au moyen du programme espeak-ng (voix `fr-fr`). | [codeberg.org/anantone/phonemizer](https://codeberg.org/anantone/phonemizer) |
@@ -24,7 +25,7 @@ Installation
 gem install nlp_tools_fr
 ```
 
-Cette commande installe les huit gems et leurs commandes. Les phonémiseurs ont aussi besoin d'espeak-ng : du programme pour `phonemize`, de la bibliothèque pour `phonemize_ffi`.
+Cette commande installe les neuf gems et leurs commandes. Les phonémiseurs ont aussi besoin d'espeak-ng : du programme pour `phonemize`, de la bibliothèque pour `phonemize_ffi`.
 
 ```bash
 apt install espeak-ng          # Debian/Ubuntu, le programme
@@ -43,6 +44,7 @@ tokenizer_fr "L’ami est-il là ?"            # un token par ligne
 sentences_fr "Il pleut. Tant pis !"           # une phrase par ligne
 textnorm_fr --lowercase "L’Ami  est là"
 stemmer_fr chevaux chantait                   # le radical de chaque mot
+lemmatizer_fr chevaux chantait                # le lemme de chaque mot
 stopwords_fr "le chat est sur la table"      # le texte sans ses mots vides
 termfreq_fr --stopwords "Le chat dort, le chien dort."  # chaque mot, son nombre et sa part
 phonemize --language fr-fr "les amis"
@@ -56,7 +58,7 @@ En Ruby
 ----------------------------------------------------------------
 
 ```ruby
-require "nlp_tools_fr"  # charge le tokeniseur, le découpeur de phrases, le normaliseur, les radicaux, les mots vides et le compteur de mots
+require "nlp_tools_fr"  # charge le tokeniseur, le découpeur de phrases, le normaliseur, les radicaux, les lemmes, les mots vides et le compteur de mots
 require "phonemizer"    # ou "phonemizer_ffi", pour les gros volumes : jamais les deux
 
 TokenizerFr.tokenize("L’ami est-il là ?").map(&:text)
@@ -71,6 +73,9 @@ TextnormFr.normalize("L’Ami  est là", lowercase: true)
 StemmerFr.stem(%w[chevaux chantait])
 # => ["cheval", "chant"]
 
+LemmatizerFr.lemma(%w[chevaux chantait])
+# => ["cheval", "chanter"]
+
 StopwordsFr.filter(%w[le chat est sur la table])
 # => ["chat", "table"]
 
@@ -83,7 +88,7 @@ Phonemizer.phonemize("les amis", language: "fr-fr")
 
 Les deux phonémiseurs ont la même méthode `Phonemizer.phonemize` : le reste du code ne change pas selon celui que l'on charge. Tous deux définissent le module `Phonemizer` ; c'est pourquoi ce gem n'en charge aucun, et un programme ne peut en charger qu'un seul.
 
-Pour garder les positions dans le texte d'origine, découpez d'abord en tokens, puis normalisez chaque token ou prenez son radical. Retirez les mots vides avant de prendre les radicaux : les listes contiennent des mots entiers, pas des radicaux. `TermfreqFr.terms` fait ces étapes dans cet ordre. Donnez au phonémiseur des groupes de mots entiers, pas des tokens isolés : la prononciation d'un mot peut dépendre du suivant.
+Pour garder les positions dans le texte d'origine, découpez d'abord en tokens, puis normalisez chaque token ou prenez son radical. Retirez les mots vides avant de prendre les radicaux : les listes contiennent des mots entiers, pas des radicaux. `TermfreqFr.terms` fait ces étapes dans cet ordre. Le radical et le lemme servent tous deux à réunir les formes d'un mot : le radical est donné par des règles et n'est pas toujours un mot (`chant` pour `chantait`), le lemme vient d'un dictionnaire et en est un (`chanter`). Donnez au phonémiseur des groupes de mots entiers, pas des tokens isolés : la prononciation d'un mot peut dépendre du suivant.
 
 
 Développement
@@ -94,10 +99,10 @@ bundle install
 bundle exec rake              # specs + rubocop
 ```
 
-Tant que les outils ne sont pas publiés sur RubyGems, le Gemfile lit tokenizer_fr, sentences_fr, textnorm_fr, stemmer_fr, stopwords_fr et termfreq_fr dans les dossiers voisins de celui-ci.
+Tant que les outils ne sont pas publiés sur RubyGems, le Gemfile lit tokenizer_fr, sentences_fr, textnorm_fr, stemmer_fr, lemmatizer_fr, stopwords_fr et termfreq_fr dans les dossiers voisins de celui-ci.
 
 
 Licence
 ----------------------------------------------------------------
 
-MIT
+MIT pour ce gem. Chaque outil a sa propre licence, donnée dans son dépôt ; lemmatizer_fr contient une table tirée de Lexique, sous licence CC BY-SA 4.0.
