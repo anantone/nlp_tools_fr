@@ -9,7 +9,7 @@ PATH
       stemmer_fr (~> 0.1)
       stopwords_fr (~> 0.1)
       tagger_fr (~> 0.1)
-      termfreq_fr (~> 0.1)
+      termfreq_fr (~> 0.2)
       textnorm_fr (~> 0.1)
       tokenizer_fr (~> 0.1)
 
@@ -87,7 +87,7 @@ GEM
     stopwords_fr (0.1.0)
     tagger_fr (0.1.0)
       lemmatizer_fr (~> 0.1.0)
-    termfreq_fr (0.1.0)
+    termfreq_fr (0.2.0)
       stemmer_fr (~> 0.1)
       stopwords_fr (~> 0.1)
       tokenizer_fr (~> 0.1)
@@ -149,7 +149,7 @@ CHECKSUMS
   stemmer_fr (0.1.0) sha256=010618b4d719b80b354020aab7f4319bf47aed932cf393e9dd477e5dc2b134f5
   stopwords_fr (0.1.0) sha256=775e0e9023fcb3b1b90f19f484ffef24ccf88c8b3b2ecdbde2b8e1db44edd982
   tagger_fr (0.1.0) sha256=30417144cecafe73cafcacfd98200ce3fb7c0ba6483f5f08eec8a7a0e83dc926
-  termfreq_fr (0.1.0) sha256=1d42f80aaa8b23b0d680195347f77c73fa82b112e5570812fe9a204d90b52688
+  termfreq_fr (0.2.0) sha256=72d73117c4c156a2943829cb79f0874f94e972a2e9494456ecf98e47d0695d77
   textnorm_fr (0.1.0) sha256=34fa0552334abca47d61082e5b872c425264368af7a503458501626bd0bb66d1
   tokenizer_fr (0.1.0) sha256=bbb2b269a6d2734b00e9989ed79287e4d513676b5f79101f39786ff6b74e7a51
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f

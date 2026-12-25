@@ -12,7 +12,7 @@ De petits outils de TAL (traitement automatique des langues) pour le français, 
 | lemmatizer_fr | `lemmatizer_fr` | Donne le lemme des mots, leur forme de dictionnaire, d'après la base Lexique : `chevaux` donne `cheval`, `chantait` donne `chanter`. | [codeberg.org/anantone/lemmatizer_fr](https://codeberg.org/anantone/lemmatizer_fr) |
 | tagger_fr | `tagger_fr` | Donne la catégorie grammaticale de chaque mot d'une phrase (nom, verbe, adjectif…), d'après ses voisins : dans « Je porte la porte », un verbe puis un nom. | [codeberg.org/anantone/tagger_fr](https://codeberg.org/anantone/tagger_fr) |
 | stopwords_fr | `stopwords_fr` | Retire les mots vides (`le`, `de`, `est`…) : une liste de base tirée de Snowball, une liste étendue sur demande. | [codeberg.org/anantone/stopwords_fr](https://codeberg.org/anantone/stopwords_fr) |
-| termfreq_fr | `termfreq_fr` | Compte les mots d'un texte et donne la part de chacun, du plus fréquent au moins fréquent ; sur demande, sans les mots vides ou par radical. | [codeberg.org/anantone/termfreq_fr](https://codeberg.org/anantone/termfreq_fr) |
+| termfreq_fr | `termfreq_fr` | Compte les mots d'un texte et donne la part de chacun, du plus fréquent au moins fréquent ; sur demande, sans les mots vides ou par radical. Compte aussi les suites de mots (n-grammes) et trouve les paires de mots qui vont ensemble (collocations). | [codeberg.org/anantone/termfreq_fr](https://codeberg.org/anantone/termfreq_fr) |
 | phonemizer | `phonemize` | Donne la prononciation en API (alphabet phonétique international), au moyen du programme espeak-ng (voix `fr-fr`). | [codeberg.org/anantone/phonemizer](https://codeberg.org/anantone/phonemizer) |
 | phonemizer_ffi | `phonemize_ffi` | La même chose, au moyen de la bibliothèque espeak-ng : beaucoup plus rapide sur de gros volumes. | [codeberg.org/anantone/phonemizer_ffi](https://codeberg.org/anantone/phonemizer_ffi) |
 
@@ -49,6 +49,8 @@ lemmatizer_fr chevaux chantait                # le lemme de chaque mot
 tokenizer_fr "Je porte la porte." | tagger_fr  # chaque mot et sa catégorie
 stopwords_fr "le chat est sur la table"      # le texte sans ses mots vides
 termfreq_fr --stopwords "Le chat dort, le chien dort."  # chaque mot, son nombre et sa part
+termfreq_fr --ngrams 3 --stopwords roman.txt  # les suites de trois mots
+termfreq_fr --collocations roman.txt          # les paires de mots qui vont ensemble, avec un score
 phonemize --language fr-fr "les amis"
 phonemize_ffi --language fr-fr "les amis"
 ```
@@ -90,6 +92,9 @@ StopwordsFr.filter(%w[le chat est sur la table])
 
 TermfreqFr.count(TermfreqFr.terms("Le chat dort, le chien dort.", stopwords: true))
 # => {"dort"=>2, "chat"=>1, "chien"=>1}
+
+TermfreqFr.ngrams("Il boit une tasse de thé", 3, stopwords: true)
+# => ["boit une tasse", "tasse de thé"]
 
 Phonemizer.phonemize("les amis", language: "fr-fr")
 # => "lez ami"
