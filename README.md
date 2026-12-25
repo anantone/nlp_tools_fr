@@ -108,8 +108,6 @@ bundle install
 bundle exec rake              # specs + rubocop
 ```
 
-Tant que les outils ne sont pas publiés sur RubyGems, le Gemfile lit tokenizer_fr, sentences_fr, textnorm_fr, stemmer_fr, lemmatizer_fr, tagger_fr, stopwords_fr et termfreq_fr dans les dossiers voisins de celui-ci.
-
 
 Licence
 ----------------------------------------------------------------
