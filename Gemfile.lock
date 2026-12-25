@@ -1,8 +1,9 @@
 PATH
   remote: .
   specs:
-    nlp_tools_fr (0.1.0)
-      lemmatizer_fr (~> 0.1)
+    nlp_tools_fr (0.2.0)
+      concordance (~> 0.1)
+      lemmatizer_fr (~> 0.2)
       phonemizer (~> 1.1)
       phonemizer_ffi (~> 1.1)
       sentences_fr (~> 0.1)
@@ -17,6 +18,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     ast (2.4.3)
+    concordance (0.1.0)
     diff-lcs (1.6.2)
     erb (6.1.0)
     ffi (1.17.4)
@@ -25,7 +27,7 @@ GEM
     kramdown (2.6.1)
       rexml (>= 3.4.4)
     language_server-protocol (3.17.0.6)
-    lemmatizer_fr (0.1.0)
+    lemmatizer_fr (0.2.0)
     lint_roller (1.1.0)
     logger (1.7.0)
     parallel (2.3.0)
@@ -85,8 +87,8 @@ GEM
       tokenizer_fr (~> 0.1)
     stemmer_fr (0.1.0)
     stopwords_fr (0.1.0)
-    tagger_fr (0.1.0)
-      lemmatizer_fr (~> 0.1.0)
+    tagger_fr (0.1.1)
+      lemmatizer_fr (>= 0.1, < 0.3)
     termfreq_fr (0.2.0)
       stemmer_fr (~> 0.1)
       stopwords_fr (~> 0.1)
@@ -113,6 +115,7 @@ DEPENDENCIES
 
 CHECKSUMS
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
+  concordance (0.1.0) sha256=96372e952def9f2691f3dbd57649fc5eadf9da48a31123336ecb58f6c6cff329
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
   erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
   ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
@@ -120,10 +123,10 @@ CHECKSUMS
   json (3.3.2) sha256=c0bb984ea82012f44b89384d10769b0898030c1068acc5f1cd1b4f2d7ff17759
   kramdown (2.6.1) sha256=fbef3479b69c875aacb118dde77a40d6cc3a91e2c1d505a4c3f3f9e92d142641
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
-  lemmatizer_fr (0.1.0) sha256=3b47a6a0e51082d445f9fa1b4f02ff6af2558291c3d3d1900d320ad6d450f8bf
+  lemmatizer_fr (0.2.0) sha256=a02b088f593d306780e344afefc8007f719a3c2993187172223e647f254bb7be
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
-  nlp_tools_fr (0.1.0)
+  nlp_tools_fr (0.2.0)
   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
   phonemizer (1.1.0) sha256=a47a437310cff3b0df628b6ca1967d067807ddad572e9e22fbf13d32071521ae
@@ -148,7 +151,7 @@ CHECKSUMS
   sentences_fr (0.1.0) sha256=303994350f047add3104d43d88ab86cd7ebe47df08933f514ebb618c7cf82dad
   stemmer_fr (0.1.0) sha256=010618b4d719b80b354020aab7f4319bf47aed932cf393e9dd477e5dc2b134f5
   stopwords_fr (0.1.0) sha256=775e0e9023fcb3b1b90f19f484ffef24ccf88c8b3b2ecdbde2b8e1db44edd982
-  tagger_fr (0.1.0) sha256=30417144cecafe73cafcacfd98200ce3fb7c0ba6483f5f08eec8a7a0e83dc926
+  tagger_fr (0.1.1) sha256=6691a6fd5c9d1ff5abf2c8e14156f544b3de375925058cbcd81bfd036c1b3e6a
   termfreq_fr (0.2.0) sha256=72d73117c4c156a2943829cb79f0874f94e972a2e9494456ecf98e47d0695d77
   textnorm_fr (0.1.0) sha256=34fa0552334abca47d61082e5b872c425264368af7a503458501626bd0bb66d1
   tokenizer_fr (0.1.0) sha256=bbb2b269a6d2734b00e9989ed79287e4d513676b5f79101f39786ff6b74e7a51
