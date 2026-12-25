@@ -2,7 +2,7 @@
 
 RSpec.describe NlpToolsFr do
   it 'loads the tools' do
-    expect([TokenizerFr, SentencesFr, TextnormFr, StemmerFr, LemmatizerFr, StopwordsFr,
+    expect([TokenizerFr, SentencesFr, TextnormFr, StemmerFr, LemmatizerFr, TaggerFr, StopwordsFr,
             TermfreqFr]).to all(be_a(Module))
   end
 
@@ -13,8 +13,8 @@ RSpec.describe NlpToolsFr do
   it 'depends on the gems it loads' do
     spec = Gem::Specification.load(File.expand_path('../nlp_tools_fr.gemspec', __dir__))
     expect(spec.runtime_dependencies.map(&:name))
-      .to eq(%w[lemmatizer_fr phonemizer phonemizer_ffi sentences_fr stemmer_fr stopwords_fr termfreq_fr
-                textnorm_fr tokenizer_fr])
+      .to eq(%w[lemmatizer_fr phonemizer phonemizer_ffi sentences_fr stemmer_fr stopwords_fr tagger_fr
+                termfreq_fr textnorm_fr tokenizer_fr])
   end
 
   it 'gives tokens that can be normalized' do
@@ -31,6 +31,13 @@ RSpec.describe NlpToolsFr do
   it 'gives tokens that can be lemmatized' do
     tokens = TokenizerFr.tokenize('Les chevaux galopaient.').map(&:text)
     expect(LemmatizerFr.lemma(tokens)).to eq(%w[le cheval galoper .])
+  end
+
+  it 'gives tokens that can be tagged, and tags that choose the lemma' do
+    tokens = TokenizerFr.tokenize('Nous avions des avions.').map(&:text)
+    tags = TaggerFr.tag(tokens)
+    expect(tags).to eq(%w[PRON VERB DET NOUN PUNCT])
+    expect(LemmatizerFr.lemma(tokens, pos: tags)).to eq(%w[nous avoir un avion .])
   end
 
   it 'gives tokens that can be filtered' do

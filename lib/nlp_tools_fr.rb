@@ -5,12 +5,13 @@ require 'sentences_fr'
 require 'textnorm_fr'
 require 'stemmer_fr'
 require 'lemmatizer_fr'
+require 'tagger_fr'
 require 'stopwords_fr'
 require 'termfreq_fr'
 require_relative 'nlp_tools_fr/version'
 
 # Les outils de TAL pour le français, chargés ensemble : TokenizerFr,
-# SentencesFr, TextnormFr, StemmerFr, LemmatizerFr, StopwordsFr et
+# SentencesFr, TextnormFr, StemmerFr, LemmatizerFr, TaggerFr, StopwordsFr et
 # TermfreqFr.
 # Ce gem ne contient pas de code.
 #
