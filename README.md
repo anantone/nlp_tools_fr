@@ -100,6 +100,21 @@ Les deux phonémiseurs ont la même méthode `Phonemizer.phonemize` : le reste d
 Pour garder les positions dans le texte d'origine, découpez d'abord en tokens, puis normalisez chaque token ou prenez son radical. Retirez les mots vides avant de prendre les radicaux : les listes contiennent des mots entiers, pas des radicaux. `TermfreqFr.terms` fait ces étapes dans cet ordre. Le radical et le lemme servent tous deux à réunir les formes d'un mot : le radical est donné par des règles et n'est pas toujours un mot (`chant` pour `chantait`), le lemme vient d'un dictionnaire et en est un (`chanter`). Donnez au phonémiseur des groupes de mots entiers, pas des tokens isolés : la prononciation d'un mot peut dépendre du suivant.
 
 
+Pour la poésie
+----------------------------------------------------------------
+
+Deux autres gems, faits pour les vers français, s'appuient sur phonemizer_ffi. `nlp_tools_fr` ne les installe pas : ils ont leur propre rythme de publication et une autre licence, l'AGPL (version 3 ou ultérieure).
+
+| Outil | Commande | Ce qu'il fait | Dépôt |
+|---|---|---|---|
+| scansion | `scansion` | Compte les syllabes des vers et les donne en API, avec les groupes rythmiques et les accents ; reconnaît le vers classique et le vers contemporain (e muet, diérèse). | [github.com/anantone/scansion](https://github.com/anantone/scansion) |
+| claudel | `claudel` | Mesure la densité sonore d'un poème à partir de scansion : rimes, échos de syllabes, assonances, allitérations et motifs rythmiques. | [github.com/anantone/claudel](https://github.com/anantone/claudel) |
+
+```bash
+gem install claudel   # installe aussi scansion
+```
+
+
 Développement
 ----------------------------------------------------------------
 
